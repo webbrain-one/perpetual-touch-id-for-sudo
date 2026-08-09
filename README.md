@@ -1,6 +1,8 @@
+
+
 # perpetual-touch-id-for-sudo
 
-![Screenshot 2023-11-22 at 4.26.55 PM.png](./readme/sudo.png)
+![Screenshot 2023-11-22 at 4.26.55 PM.png](./readme/sudo.png)
 
 Consider reading my (probably redundant) [Medium post](https://medium.com/@durivage/automatically-enable-touch-id-for-sudo-on-macos-0369ad1f114f) about this.
 
@@ -40,9 +42,9 @@ Add the following function into your shell `rc` file.  Because I use bash, I app
 
 ```bash
 function sudo {
-    ${HOME}/.local/bin/pam_tid.py --check || echo "Enabling Touch ID for sudo..."; /usr/bin/sudo ${HOME}/.local/bin/pam_tid.py
+    pam_tid --check || echo "Enabling Touch ID for sudo..."; /usr/bin/sudo pam_tid
     /usr/bin/sudo "$@"
 }
 ```
 
-That's it!  Now if you try to run `sudo` and the Touch ID isn't enabled, it'll fix it before proceeding.  
+That's it!  Now if you try to run `sudo` and the Touch ID isn't enabled, it'll fix it before proceeding.
